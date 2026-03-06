@@ -3,15 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pricing Plans</title>
+    <title> 💰 Pricing Plans</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
     <div class="cards-container">
         <div class="card">
-            <h1 class="card-title">Hobby</h1>
-            <p class="card-price">Free</p>
+            <h3 class="card-title">Hobby</h3>
+            <p class="card-price">
+                <span class="card-price-amount"></span>Free</span>
+                <span class="card-price-frequency">for eva</span>
+            </p>
             <div class="card-content">
                 <p class="includes-text">Includes:</p>
                 <ul class="features-list">
@@ -31,9 +36,61 @@
             </div>
             <button class="download-button">Download</button>
         </div>
+        <div class="card-wrapper card-wrapper--pro">
+            <div class="confetti-burst" aria-hidden="true">
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+                <span class="confetti-piece"></span>
+            </div>
         <div class="card">
-            <h1 class="card-title">Pro</h1>
-            <p class="card-price">$20/mo.</p>
+            <h3 class="card-title">Pro</h3>
+            <p class="card-price">
+                <span class="card-price-amount"></span>$200</span>
+                <span class="card-price-frequency">/month</span>
+            </p>
             <div class="card-content">
                 <p class="includes-text">Everything in Hobby, plus:</p>
                 <ul class="features-list">
@@ -55,11 +112,15 @@
                     </li>
                 </ul>
             </div>
-            <button class="download-button">Get Pro</button>
+            <button class="download-button js-open-pro-modal" type="button">Get Pro</button>
+        </div>
         </div>
         <div class="card">
-            <h1 class="card-title">Ultra</h1>
-            <p class="card-price">$200</p>
+            <h3 class="card-title">Ultra</h3>
+            <p class="card-price">
+                <span class="card-price-amount"></span>$1000</span>
+                <span class="card-price-frequency">/month</span>
+            </p>
             <div class="card-content">
                 <p class="includes-text">Everything in Pro, plus:</p>
                 <ul class="features-list">
@@ -79,6 +140,115 @@
             </div>
             <button class="download-button">Get Ultra</button>
         </div>
+        <div class="card">
+            <h3 class="card-title">Team</h3>
+            <p class="card-price">
+                <span class="card-price-amount">$200</span>
+                <span class="card-price-frequency">/month</span>
+            </p>
+            <div class="card-content">
+                <p class="includes-text">Everything in Ultra, plus:</p>
+                <ul class="features-list">
+                    <li>
+                        <span class="checkmark">✓</span>
+                        Team workspace & sharing
+                    </li>
+                    <li>
+                        <span class="checkmark">✓</span>
+                        Admin controls & SSO
+                    </li>
+                    <li>
+                        <span class="checkmark">✓</span>
+                        Dedicated success manager
+                    </li>
+                </ul>
+            </div>
+            <button class="download-button">Get Team</button>
+        </div>
     </div>
+
+    <!-- Pro plan confirmation modal -->
+    <div class="modal-overlay js-pro-modal" id="pro-modal" aria-hidden="true" role="dialog" aria-labelledby="pro-modal-title">
+        <div class="modal">
+            <h2 class="modal-title" id="pro-modal-title">Confirm Pro plan</h2>
+            <p class="modal-text">
+                Great, I want you to confirm that you are committing to this price. You cannot cancel once you continue.
+            </p>
+            <label class="modal-checkbox-label">
+                <input type="checkbox" class="modal-checkbox js-pro-confirm-checkbox" />
+                <span>I confirm I am committing to this price and understand I cannot cancel.</span>
+            </label>
+            <div class="modal-actions">
+                <button type="button" class="modal-button modal-button--primary js-pro-continue" disabled>Continue</button>
+                <button type="button" class="modal-button modal-button--secondary js-pro-modal-close">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            var wrapper = document.querySelector('.card-wrapper--pro');
+            var burst = wrapper && wrapper.querySelector('.confetti-burst');
+            var fadeTimeout;
+            if (wrapper) {
+                wrapper.addEventListener('mouseenter', function () {
+                    clearTimeout(fadeTimeout);
+                    wrapper.classList.remove('confetti-fade-out');
+                    wrapper.classList.remove('confetti-playing');
+                    wrapper.offsetHeight;
+                    wrapper.classList.add('confetti-playing');
+                });
+                wrapper.addEventListener('mouseleave', function () {
+                    wrapper.classList.add('confetti-fade-out');
+                    fadeTimeout = setTimeout(function () {
+                        wrapper.classList.remove('confetti-playing');
+                        wrapper.classList.remove('confetti-fade-out');
+                    }, 500);
+                });
+            }
+
+            /* Pro plan confirmation modal */
+            var modal = document.getElementById('pro-modal');
+            var openBtn = document.querySelector('.js-open-pro-modal');
+            var closeBtn = document.querySelector('.js-pro-modal-close');
+            var checkbox = document.querySelector('.js-pro-confirm-checkbox');
+            var continueBtn = document.querySelector('.js-pro-continue');
+
+            function openModal() {
+                if (!modal) return;
+                modal.classList.add('is-open');
+                modal.setAttribute('aria-hidden', 'false');
+                checkbox.checked = false;
+                continueBtn.disabled = true;
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal() {
+                if (!modal) return;
+                modal.classList.remove('is-open');
+                modal.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+            }
+
+            if (openBtn) openBtn.addEventListener('click', openModal);
+            if (closeBtn) closeBtn.addEventListener('click', closeModal);
+            if (modal) {
+                modal.addEventListener('click', function (e) {
+                    if (e.target === modal) closeModal();
+                });
+            }
+            if (checkbox) {
+                checkbox.addEventListener('change', function () {
+                    continueBtn.disabled = !checkbox.checked;
+                });
+            }
+            if (continueBtn) {
+                continueBtn.addEventListener('click', function () {
+                    closeModal();
+                    /* Add your post-confirmation logic here (e.g. redirect, form submit) */
+                });
+            }
+        })();
+    </script>
 </body>
 </html>

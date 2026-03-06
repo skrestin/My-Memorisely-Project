@@ -1,37 +1,84 @@
-* {
+/* ==========================================================================
+   Pricing Page — Main Stylesheet
+   ========================================================================== */
+
+/*
+   Table of contents
+   -----------------
+   1. Reset & base
+   2. Layout
+   3. Typography (global)
+   4. Card component
+   5. Card content (title, price, features, CTA)
+   6. Confetti (Pro card hover)
+   7. Keyframe animations
+   8. Modal (Pro plan confirmation)
+*/
+
+
+/* ==========================================================================
+   1. Reset & base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    background-color: #f5f5f5;
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     min-height: 100vh;
     padding: 20px;
+    overflow: visible;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #f5f5f5;
 }
+
+
+/* ==========================================================================
+   2. Layout
+   ========================================================================== */
 
 .cards-container {
     display: flex;
     flex-direction: row;
-    gap: 24px;
     flex-wrap: nowrap;
-    justify-content: center;
     align-items: stretch;
+    justify-content: center;
+    gap: 24px;
+    overflow: visible;
 }
 
+
+/* ==========================================================================
+   3. Typography (global)
+   ========================================================================== */
+
+h3 {
+    font-size: 22px;
+    line-height: 29px;
+    color: #26251e;
+}
+
+
+/* ==========================================================================
+   4. Card component
+   ========================================================================== */
+
 .card {
-    background-color: #ffffff;
-    border-radius: 12px;
-    padding: 16px;
-    width: 320px;
-    min-height: 360px;
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
+    width: 320px;
+    min-height: 360px;
+    padding: 16px;
+    background-color: #ffffff;
+    border-radius: 4px;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
     transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
@@ -41,10 +88,29 @@ body {
     transform: translateY(-4px);
 }
 
+/* Pro card wrapper (enables confetti layer behind card) */
+.card-wrapper {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    overflow: visible;
+}
+
+.card-wrapper .card {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* ==========================================================================
+   5. Card content (title, price, features, CTA)
+   ========================================================================== */
+
 .card-title {
-    font-size: 32px;
-    font-weight: 600;
-    color: #333;
+    font-size: 22px;
+    line-height: 29px;
+    font-weight: 500;
+    color: #26251e;
     margin-bottom: 8px;
 }
 
@@ -52,6 +118,17 @@ body {
     font-size: 20px;
     color: #666;
     margin-bottom: 24px;
+}
+
+.card-price-amount {
+    font-size: 20px;
+    color: #666;
+    margin-bottom: 24px;
+}
+
+.card-price-frequency {
+    font-size: 16px;
+    color: #666;
 }
 
 .card-content {
@@ -72,36 +149,242 @@ body {
 .features-list li {
     display: flex;
     align-items: center;
-    margin-bottom: 12px;
-    font-size: 15px;
-    color: #333;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 300;
+    color: #606060;
 }
 
 .checkmark {
-    color: #4a4a4a;
-    font-size: 18px;
     margin-right: 12px;
-    font-weight: bold;
+    font-size: 12px;
+    font-weight: regular;
+    color: #606060;
 }
 
 .download-button {
     width: fit-content;
-    background-color: #e6e5e0;
-    border: none;
-    border-radius: 999px;
+    margin-top: auto;
     padding: 14px 24px;
     font-size: 16px;
     font-weight: 500;
     color: #333;
+    background-color: #e6e5e0;
+    border: none;
+    border-radius: 999px;
     cursor: pointer;
     transition: background-color 0.2s ease;
-    margin-top: auto;
 }
 
-.download-button:hover {
-    background-color: #D8D6CE;
-}
-
+.download-button:hover,
 .download-button:active {
     background-color: #D8D6CE;
+}
+
+
+/* ==========================================================================
+   6. Confetti (Pro card hover)
+   ========================================================================== */
+
+.confetti-burst {
+    position: absolute;
+    inset: -40px;
+    z-index: 0;
+    opacity: 1;
+    overflow: visible;
+    pointer-events: none;
+    transition: opacity 0.5s ease-out;
+}
+
+.card-wrapper--pro.confetti-fade-out .confetti-burst {
+    opacity: 0;
+}
+
+.confetti-piece {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+    margin-top: -6px;
+    opacity: 0;
+    border-radius: 2px;
+    will-change: transform, opacity;
+}
+
+.card-wrapper--pro:hover .confetti-piece,
+.card-wrapper--pro.confetti-playing .confetti-piece {
+    animation: confetti-burst 1s ease-out forwards;
+}
+
+/* Confetti piece positions (--dx, --dy) and colors; burst direction is evenly random */
+.confetti-piece:nth-child(1)  { background: #e63946; animation-delay: 0s; --dx: 287px;  --dy: 18px;   --r: 4deg; }
+.confetti-piece:nth-child(2)  { background: #f4a261; animation-delay: 0s; --dx: 248px;  --dy: 128px; --r: 27deg; }
+.confetti-piece:nth-child(3)  { background: #2a9d8f; animation-delay: 0s; --dx: 168px;  --dy: 228px; --r: 54deg; }
+.confetti-piece:nth-child(4)  { background: #e9c46a; animation-delay: 0s; --dx: 52px;   --dy: 282px; --r: 80deg; }
+.confetti-piece:nth-child(5)  { background: #264653; animation-delay: 0s; --dx: -78px;  --dy: 298px; --r: 105deg; }
+.confetti-piece:nth-child(6)  { background: #e76f51; animation-delay: 0s; --dx: -198px; --dy: 248px; --r: 129deg; }
+.confetti-piece:nth-child(7)  { background: #9b5de5; animation-delay: 0s; --dx: -282px; --dy: 132px; --r: 155deg; }
+.confetti-piece:nth-child(8)  { background: #00bbf9; animation-delay: 0s; --dx: -308px; --dy: -42px; --r: 188deg; }
+.confetti-piece:nth-child(9)  { background: #00f5d4; animation-delay: 0s; --dx: -262px; --dy: -178px; --r: 214deg; }
+.confetti-piece:nth-child(10) { background: #fee440; animation-delay: 0s; --dx: -142px; --dy: -268px; --r: 242deg; }
+.confetti-piece:nth-child(11) { background: #f15bb5; animation-delay: 0s; --dx: 18px;   --dy: -302px; --r: 267deg; }
+.confetti-piece:nth-child(12) { background: #06d6a0; animation-delay: 0s; --dx: 178px;  --dy: -252px; --r: 305deg; }
+.confetti-piece:nth-child(13) { background: #118ab2; animation-delay: 0s; --dx: 268px;  --dy: -138px; --r: 332deg; }
+.confetti-piece:nth-child(14) { background: #ef476f; animation-delay: 0s; --dx: 298px;  --dy: 62px;  --r: 12deg; }
+.confetti-piece:nth-child(15) { background: #ffd166; animation-delay: 0s; --dx: 258px;  --dy: 152px; --r: 31deg; }
+.confetti-piece:nth-child(16) { background: #e63946; animation-delay: 0s; --dx: 182px;  --dy: 242px; --r: 53deg; }
+.confetti-piece:nth-child(17) { background: #2a9d8f; animation-delay: 0s; --dx: 72px;   --dy: 292px; --r: 76deg; }
+.confetti-piece:nth-child(18) { background: #e9c46a; animation-delay: 0s; --dx: -52px;  --dy: 288px; --r: 100deg; }
+.confetti-piece:nth-child(19) { background: #00bbf9; animation-delay: 0s; --dx: -168px; --dy: 238px; --r: 125deg; }
+.confetti-piece:nth-child(20) { background: #f15bb5; animation-delay: 0s; --dx: -258px; --dy: 148px; --r: 150deg; }
+.confetti-piece:nth-child(21) { background: #06d6a0; animation-delay: 0s; --dx: -298px; --dy: 38px;  --r: 173deg; }
+.confetti-piece:nth-child(22) { background: #e76f51; animation-delay: 0s; --dx: -278px; --dy: -82px; --r: 197deg; }
+.confetti-piece:nth-child(23) { background: #264653; animation-delay: 0s; --dx: -218px; --dy: -198px; --r: 222deg; }
+.confetti-piece:nth-child(24) { background: #fee440; animation-delay: 0s; --dx: -98px;  --dy: -288px; --r: 251deg; }
+.confetti-piece:nth-child(25) { background: #9b5de5; animation-delay: 0s; --dx: 42px;   --dy: -306px; --r: 278deg; }
+.confetti-piece:nth-child(26) { background: #f4a261; animation-delay: 0s; --dx: 162px;  --dy: -262px; --r: 302deg; }
+.confetti-piece:nth-child(27) { background: #00f5d4; animation-delay: 0s; --dx: 252px;  --dy: -182px; --r: 324deg; }
+.confetti-piece:nth-child(28) { background: #ef476f; animation-delay: 0s; --dx: 302px;  --dy: -58px; --r: 349deg; }
+.confetti-piece:nth-child(29) { background: #118ab2; animation-delay: 0s; --dx: 238px;  --dy: 98px;  --r: 22deg; }
+.confetti-piece:nth-child(30) { background: #ffd166; animation-delay: 0s; --dx: 128px;  --dy: 268px; --r: 64deg; }
+.confetti-piece:nth-child(31) { background: #e63946; animation-delay: 0s; --dx: -22px;  --dy: 308px; --r: 94deg; }
+.confetti-piece:nth-child(32) { background: #2a9d8f; animation-delay: 0s; --dx: -158px; --dy: 268px; --r: 120deg; }
+.confetti-piece:nth-child(33) { background: #e9c46a; animation-delay: 0s; --dx: -268px; --dy: 168px; --r: 148deg; }
+.confetti-piece:nth-child(34) { background: #00bbf9; animation-delay: 0s; --dx: -312px; --dy: 22px;  --r: 176deg; }
+.confetti-piece:nth-child(35) { background: #f15bb5; animation-delay: 0s; --dx: -278px; --dy: -122px; --r: 204deg; }
+.confetti-piece:nth-child(36) { background: #06d6a0; animation-delay: 0s; --dx: -188px; --dy: -248px; --r: 233deg; }
+.confetti-piece:nth-child(37) { background: #e76f51; animation-delay: 0s; --dx: -48px;  --dy: -302px; --r: 259deg; }
+.confetti-piece:nth-child(38) { background: #264653; animation-delay: 0s; --dx: 108px;  --dy: -282px; --r: 291deg; }
+.confetti-piece:nth-child(39) { background: #fee440; animation-delay: 0s; --dx: 228px;  --dy: -218px; --r: 316deg; }
+.confetti-piece:nth-child(40) { background: #9b5de5; animation-delay: 0s; --dx: 292px;  --dy: -98px; --r: 341deg; }
+.confetti-piece:nth-child(41) { background: #f4a261; animation-delay: 0s; --dx: 272px;  --dy: 68px;  --r: 14deg; }
+.confetti-piece:nth-child(42) { background: #00f5d4; animation-delay: 0s; --dx: 198px;  --dy: 218px; --r: 48deg; }
+.confetti-piece:nth-child(43) { background: #ef476f; animation-delay: 0s; --dx: 38px;   --dy: 312px; --r: 83deg; }
+.confetti-piece:nth-child(44) { background: #118ab2; animation-delay: 0s; --dx: -128px; --dy: 278px; --r: 115deg; }
+.confetti-piece:nth-child(45) { background: #ffd166; animation-delay: 0s; --dx: -248px; --dy: 188px; --r: 143deg; }
+
+
+/* ==========================================================================
+   7. Keyframe animations
+   ========================================================================== */
+
+@keyframes confetti-burst {
+    0% {
+        opacity: 0;
+        transform: scale(0) translate(0, 0) rotate(0deg);
+    }
+    8% {
+        opacity: 1;
+        transform: scale(1) translate(calc(var(--dx, 0) * 0.4), calc(var(--dy, 0) * 0.4)) rotate(var(--r, 0));
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1) translate(var(--dx, 0), var(--dy, 0)) rotate(calc(var(--r, 0) + 180deg));
+    }
+}
+
+
+/* ==========================================================================
+   8. Modal (Pro plan confirmation)
+   ========================================================================== */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.modal-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal {
+    width: 100%;
+    max-width: 440px;
+    padding: 28px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.modal-title {
+    margin-bottom: 16px;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: #26251e;
+}
+
+.modal-text {
+    margin-bottom: 20px;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #444;
+}
+
+.modal-checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 24px;
+    font-size: 0.95rem;
+    color: #444;
+    cursor: pointer;
+}
+
+.modal-checkbox {
+    margin-top: 3px;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+.modal-button {
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.modal-button--primary {
+    background-color: #333;
+    color: #fff;
+}
+
+.modal-button--primary:hover:not(:disabled) {
+    background-color: #222;
+}
+
+.modal-button--primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.modal-button--secondary {
+    background-color: #e8e8e8;
+    color: #333;
+}
+
+.modal-button--secondary:hover {
+    background-color: #ddd;
 }
